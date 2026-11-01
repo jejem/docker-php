@@ -47,7 +47,6 @@ deploy-php-8.2-cli-to-hub:
     - docker pull $CI_REGISTRY_IMAGE:8.2-cli-$CI_COMMIT_SHORT_SHA
     - docker tag $CI_REGISTRY_IMAGE:8.2-cli-$CI_COMMIT_SHORT_SHA $DOCKER_HUB_REPOSITORY:8.2-cli
     - docker push $DOCKER_HUB_REPOSITORY:8.2-cli
-    - docker rmi $DOCKER_HUB_REPOSITORY:8.2-cli
 
 build-php-8.2-fpm:
   stage: build
@@ -98,7 +97,6 @@ deploy-php-8.2-fpm-to-hub:
     - docker pull $CI_REGISTRY_IMAGE:8.2-fpm-$CI_COMMIT_SHORT_SHA
     - docker tag $CI_REGISTRY_IMAGE:8.2-fpm-$CI_COMMIT_SHORT_SHA $DOCKER_HUB_REPOSITORY:8.2-fpm
     - docker push $DOCKER_HUB_REPOSITORY:8.2-fpm
-    - docker rmi $DOCKER_HUB_REPOSITORY:8.2-fpm
 
 build-php-8.2-apache:
   stage: build
@@ -149,4 +147,3 @@ deploy-php-8.2-apache-to-hub:
     - docker pull $CI_REGISTRY_IMAGE:8.2-apache-$CI_COMMIT_SHORT_SHA
     - docker tag $CI_REGISTRY_IMAGE:8.2-apache-$CI_COMMIT_SHORT_SHA $DOCKER_HUB_REPOSITORY:8.2-apache
     - docker push $DOCKER_HUB_REPOSITORY:8.2-apache
-    - docker rmi $DOCKER_HUB_REPOSITORY:8.2-apache
