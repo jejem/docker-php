@@ -47,7 +47,6 @@ deploy-php-8.4-cli-to-hub:
     - docker pull $CI_REGISTRY_IMAGE:8.4-cli-$CI_COMMIT_SHORT_SHA
     - docker tag $CI_REGISTRY_IMAGE:8.4-cli-$CI_COMMIT_SHORT_SHA $DOCKER_HUB_REPOSITORY:8.4-cli
     - docker push $DOCKER_HUB_REPOSITORY:8.4-cli
-    - docker rmi $DOCKER_HUB_REPOSITORY:8.4-cli
 
 build-php-8.4-fpm:
   stage: build
@@ -98,7 +97,6 @@ deploy-php-8.4-fpm-to-hub:
     - docker pull $CI_REGISTRY_IMAGE:8.4-fpm-$CI_COMMIT_SHORT_SHA
     - docker tag $CI_REGISTRY_IMAGE:8.4-fpm-$CI_COMMIT_SHORT_SHA $DOCKER_HUB_REPOSITORY:8.4-fpm
     - docker push $DOCKER_HUB_REPOSITORY:8.4-fpm
-    - docker rmi $DOCKER_HUB_REPOSITORY:8.4-fpm
 
 build-php-8.4-apache:
   stage: build
@@ -149,4 +147,3 @@ deploy-php-8.4-apache-to-hub:
     - docker pull $CI_REGISTRY_IMAGE:8.4-apache-$CI_COMMIT_SHORT_SHA
     - docker tag $CI_REGISTRY_IMAGE:8.4-apache-$CI_COMMIT_SHORT_SHA $DOCKER_HUB_REPOSITORY:8.4-apache
     - docker push $DOCKER_HUB_REPOSITORY:8.4-apache
-    - docker rmi $DOCKER_HUB_REPOSITORY:8.4-apache
