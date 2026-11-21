@@ -1,9 +1,11 @@
 FROM php:8.5-cli
-MAINTAINER Jérémy "Jejem" Desvages <jejem@phyrexia.org>
+LABEL maintainer="Jérémy \"Jejem\" Desvages <jejem@phyrexia.org>"
 
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
+        $PHPIZE_DEPS \
+        libtool \
         git \
         libcurl4-openssl-dev \
         libfreetype6-dev \
@@ -42,15 +44,8 @@ RUN set -eux; \
     ln -s php.ini-production "$PHP_INI_DIR/php.ini"
 
 RUN set -eux; \
-    docker-php-ext-configure curl; \
     docker-php-ext-configure gd --with-freetype --with-jpeg; \
-    docker-php-ext-configure gettext; \
-    docker-php-ext-configure intl; \
-    docker-php-ext-configure mysqli; \
-    docker-php-ext-configure pdo_mysql; \
-    docker-php-ext-configure sysvsem; \
-    docker-php-ext-configure zip; \
-    docker-php-ext-install \
+    docker-php-ext-install -j"$(nproc)" \
         curl \
         gd \
         gettext \
@@ -60,6 +55,8 @@ RUN set -eux; \
         sysvsem \
         zip \
     ;
+
+COPY --from=ghcr.io/php/pie:bin /pie /usr/local/bin/pie
 
 RUN set -eux; \
     pecl install apcu; \

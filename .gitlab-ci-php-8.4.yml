@@ -1,8 +1,6 @@
 build-php-8.4-cli:
   stage: build
   only:
-    refs:
-      - master
     changes:
       - 8.4-cli/*
   script:
@@ -13,8 +11,6 @@ test-php-8.4-cli:
   stage: test
   needs: ["build-php-8.4-cli"]
   only:
-    refs:
-      - master
     changes:
       - 8.4-cli/*
   script:
@@ -51,8 +47,6 @@ deploy-php-8.4-cli-to-hub:
 build-php-8.4-fpm:
   stage: build
   only:
-    refs:
-      - master
     changes:
       - 8.4-fpm/*
   script:
@@ -63,8 +57,6 @@ test-php-8.4-fpm:
   stage: test
   needs: ["build-php-8.4-fpm"]
   only:
-    refs:
-      - master
     changes:
       - 8.4-fpm/*
   script:
@@ -101,8 +93,6 @@ deploy-php-8.4-fpm-to-hub:
 build-php-8.4-apache:
   stage: build
   only:
-    refs:
-      - master
     changes:
       - 8.4-apache/*
   script:
@@ -113,8 +103,6 @@ test-php-8.4-apache:
   stage: test
   needs: ["build-php-8.4-apache"]
   only:
-    refs:
-      - master
     changes:
       - 8.4-apache/*
   script:
