@@ -80,22 +80,15 @@ RUN set -eux; \
 COPY --from=ghcr.io/php/pie:bin /pie /usr/local/bin/pie
 
 RUN set -eux; \
-    pecl install apcu; \
-    pecl install igbinary; \
-    pecl install imagick; \
-    pecl install memcached; \
-    pecl install msgpack; \
-    pecl install redis; \
-    pecl install uploadprogress; \
-    pecl install xdebug; \
-    docker-php-ext-enable \
-        apcu \
-        igbinary \
-        imagick \
-        memcached \
-        msgpack \
-        redis \
-        uploadprogress \
-    ;
+    pie install igbinary/igbinary:@RC; \
+    pie install msgpack/msgpack-php; \
+    mv "$PHP_INI_DIR/conf.d/docker-php-ext-igbinary.ini" "$PHP_INI_DIR/conf.d/10-docker-php-ext-igbinary.ini"; \
+    mv "$PHP_INI_DIR/conf.d/docker-php-ext-msgpack.ini" "$PHP_INI_DIR/conf.d/10-docker-php-ext-msgpack.ini"; \
+    pie install apcu/apcu; \
+    pie install imagick/imagick; \
+    pie install --enable-memcached-igbinary --enable-memcached-json --enable-memcached-msgpack --with-zstd php-memcached/php-memcached; \
+    pie install --enable-redis-igbinary --enable-redis-msgpack --enable-redis-zstd phpredis/phpredis; \
+    pie install xdebug/xdebug; \
+    rm -f "$PHP_INI_DIR/conf.d/docker-php-ext-xdebug.ini"
 
-COPY --from=composer /usr/bin/composer /usr/bin/composer
+COPY --from=composer /usr/bin/composer /usr/local/bin/composer
