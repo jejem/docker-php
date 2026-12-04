@@ -86,6 +86,7 @@ RUN set -eux; \
     pie install apcu/apcu; \
     pie install imagick/imagick; \
     pie install --enable-memcached-igbinary --enable-memcached-json --enable-memcached-msgpack --with-zstd php-memcached/php-memcached; \
+    pie install open-telemetry/ext-opentelemetry; \
     pie install --enable-redis-igbinary --enable-redis-msgpack --enable-redis-zstd phpredis/phpredis; \
     pie install xdebug/xdebug; \
     rm -f "$PHP_INI_DIR/conf.d/docker-php-ext-xdebug.ini"
