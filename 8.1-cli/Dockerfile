@@ -72,4 +72,7 @@ RUN set -eux; \
     pie install xdebug/xdebug; \
     rm -f "$PHP_INI_DIR/conf.d/docker-php-ext-xdebug.ini"
 
+RUN set -eux; \
+    echo "opentelemetry.attr_hooks_enabled = On" >> "$PHP_INI_DIR/conf.d/docker-php-ext-opentelemetry.ini"
+
 COPY --from=composer /usr/bin/composer /usr/local/bin/composer
