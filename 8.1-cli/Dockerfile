@@ -42,6 +42,7 @@ RUN set -eux; \
 RUN set -eux; \
     ln -s /usr/local/bin/php /usr/bin/php; \
     ln -s php.ini-production "$PHP_INI_DIR/php.ini"; \
+    echo 'variables_order = "EGPCS"' > "$PHP_INI_DIR/conf.d/99-env.ini"; \
     docker-php-ext-enable opcache
 
 RUN set -eux; \
