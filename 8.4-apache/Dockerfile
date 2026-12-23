@@ -59,6 +59,9 @@ RUN set -eux; \
         http2 \
         remoteip \
         rewrite \
+    ; \
+    a2dismod -f \
+        deflate \
     ;
 
 RUN set -eux; \
